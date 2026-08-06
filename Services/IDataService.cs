@@ -4,5 +4,5 @@ namespace task2.Services;
 
 public interface IDataService
 {
-    IEnumerable<DataItem> GetAll();
+    Task<IEnumerable<DataItem>> GetAllAsync();
 }

@@ -3,5 +3,5 @@ namespace task2.Repositories;
 
 public interface IDataRepository
 {
-    IEnumerable<DataItem> GetAll();
+    Task<IEnumerable<DataItem>> GetAllAsync();
 }

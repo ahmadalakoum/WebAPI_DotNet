@@ -18,9 +18,9 @@ public class DataService : IDataService
 
 
 
-    public IEnumerable<DataItem> GetAll()
+    public async Task<IEnumerable<DataItem>> GetAllAsync()
     {
-        return _repository.GetAll();
+        return await _repository.GetAllAsync();
     }
 
 }

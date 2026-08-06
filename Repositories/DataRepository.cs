@@ -12,7 +12,7 @@ public class DataRepository : IDataRepository
         _configuration = configuration;
     }
 
-    public IEnumerable<DataItem> GetAll()
+    public async Task<IEnumerable<DataItem>> GetAllAsync()
     {
         string connectionString = _configuration.GetConnectionString("DefaultConnection");
 
@@ -33,7 +33,7 @@ public class DataRepository : IDataRepository
         ON s.major_id = m.major_id;
         ";
 
-        var result = connection.Query<DataItem>(sql);
-        return result;
+        var result = connection.QueryAsync<DataItem>(sql);
+        return  await result;
     }
 }
